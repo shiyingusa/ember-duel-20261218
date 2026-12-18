@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a lantern-lit card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- hanging lanterns -->
+  <div class="lantern l1"><span></span></div>
+  <div class="lantern l2"><span></span></div>
+  <div class="lantern l3"><span></span></div>
+  <div class="lantern l4"><span></span></div>
+  <div class="lantern l5"><span></span></div>
+
+  <!-- felt table -->
+  <div id="felt"></div>
+  <div id="felt-ring"></div>
+
+  <!-- opponent vitals -->
+  <section class="vitals" id="foe-vitals" aria-label="Lantern Keeper vitals"></section>
+  <!-- player vitals -->
+  <section class="vitals" id="you-vitals" aria-label="Your vitals"></section>
+
+  <!-- hands -->
+  <div id="foe-hand" class="hand" aria-label="Lantern Keeper hand"></div>
+  <div id="you-hand" class="hand" aria-label="Your hand"></div>
+
+  <!-- centre of the table -->
+  <div id="centre">
+    <div id="turn-banner">Your turn</div>
+    <div id="played-slot"></div>
+    <div id="resonance-note"></div>
+  </div>
+
+  <!-- battle log -->
+  <aside id="log-panel">
+    <h2>📜 Battle Log</h2>
+    <ul id="log"></ul>
+  </aside>
+
+  <!-- controls -->
+  <div id="controls">
+    <button id="end-turn" type="button">End Turn ⏎</button>
+    <button id="mute" type="button" title="Toggle sound (M)">🔊 Sound</button>
+    <button id="restart" type="button" title="Start a new duel (R)">↻ New Duel</button>
+    <p id="keys-hint">Keys: <b>1–7</b> play card · <b>E</b> end turn · <b>M</b> mute · <b>R</b> restart</p>
+  </div>
+
+  <div id="floaters"></div>
+
+  <!-- title overlay -->
+  <div class="overlay" id="title-overlay">
+    <div class="overlay-card">
+      <div class="title-lanterns">🏮 ✨ 🏮</div>
+      <h1>Emberfall Duel</h1>
+      <p class="tagline">A lantern-lit card duel against <b>the Lantern Keeper</b>.</p>
+      <div id="title-fan"></div>
+      <div class="howto">
+        <p>❤️ Both duelists start at <b>32 life</b>. Shield absorbs damage first — <b>shatter</b> cards pierce it.</p>
+        <p>🔥 Spend <b>ember</b> to play cards. Your ember grows by 1 each round, up to 6. Draw 1 card per turn.</p>
+        <p>✨ <b>Resonance:</b> play two cards of the same suit in a row and the second gains <b>+2 power</b>.</p>
+        <p>🂡 Click a card (or press <b>1–7</b>) to play it. Reduce the Keeper to 0 life before your deck runs dry!</p>
+      </div>
+      <button id="begin" type="button">▶ Begin the Duel</button>
+    </div>
+  </div>
+
+  <!-- end overlay -->
+  <div class="overlay hidden" id="end-overlay">
+    <div class="overlay-card">
+      <div class="title-lanterns" id="end-icon">🏆</div>
+      <h1 id="end-title">YOU WIN!</h1>
+      <p class="tagline" id="end-tagline"></p>
+      <div id="end-stats"></div>
+      <button id="again" type="button">↻ Duel Again</button>
+    </div>
+  </div>
+</div>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
